@@ -32,7 +32,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const name = process.env.RENAME_NAME;
 const display = process.env.RENAME_DISPLAY.trim();
-const known = ['names', 'names_ui', 'logos_pioneers', 'logos_pioneers_core', 'faucet_ui', 'members_door_ui'];
+const known = ['names', 'names_ui', 'logos_pioneers', 'logos_pioneers_core', 'faucet_ui'];
 function refuse(why) { console.error(`Not renamed: ${why}`); process.exit(1); }
 
 if (!/^[a-z][a-z0-9_]{2,39}$/.test(name)) {

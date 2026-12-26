@@ -32,7 +32,7 @@ import { lintAll, lintSource } from './qt-lint.mjs';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const META = JSON.parse(read('metadata.json'));
-const KNOWN_MODULES = ['names', 'names_ui', 'logos_pioneers', 'logos_pioneers_core', 'faucet_ui', 'members_door_ui'];
+const KNOWN_MODULES = ['names', 'names_ui', 'logos_pioneers', 'logos_pioneers_core', 'faucet_ui'];
 
 /** The builder's PascalCase of a module name (logos-view-generator toPascalCase). */
 export function pascal(name) {

@@ -38,11 +38,11 @@ You don't need to know Logos. Everything you need is in this file and in the fil
 ## 4. Steps
 
 **Step 1. Get the template and keep its history.** Don't use a forge's "Use this template" button:
-it squashes the history into one commit. Instead, with `<template address>` the address of this
-template and `<your repository>` an empty repository they made on their forge:
+it squashes the history into one commit. Instead, with `<your repository>` an empty repository
+they made on their forge:
 
 ```sh
-git clone <template address> my-app
+git clone https://github.com/jefdiesel/members-app-template.git my-app
 cd my-app
 git remote rename origin template
 git remote add origin <your repository>
