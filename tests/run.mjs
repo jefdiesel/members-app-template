@@ -245,7 +245,10 @@ function realHost(app, chain, c) {
   const bridge = {
     module: (name) => (name === app ? backend : null),
     isViewModuleReady: (name) => name === app,
-    callModuleAsync: (module, method, args, cb) => c.later(() => cb(`module not loaded: ${module}`), 5),
+    // Basecamp 0.4.2 answers a call to a module that isn't installed only when the call times out,
+    // with this text (seen in a real run).
+    callModuleAsync: (module, method, args, cb, ms) =>
+      c.later(() => cb(JSON.stringify({ error: 'timeout', method, module })), ms || 30000),
   };
   return { backend, bridge, log };
 }
@@ -315,6 +318,21 @@ test('a backend that can\'t reach the network gives RPC_UNAVAILABLE, never a pas
   c.run(() => out !== null);
   assert.equal(out.code, 'RPC_UNAVAILABLE');
   assert.equal(out.valid, false);
+});
+
+test('with no wallet installed, the check ends in "No wallet found" (after minutes: Basecamp answers by timeout)', () => {
+  const c = clock();
+  const host = realHost(META.name, () => ({ result: null }), c);
+  const g = Gate.create({ app: META.name, bridge: host.bridge, later: c.later, now: c.now });
+  const t0 = c.now();
+  let done = false;
+  g.check(() => { done = true; });
+  c.run(() => done, 20 * 60 * 1000);
+  assert.equal(g.state, 'no_wallet');
+  const minutes = (c.now() - t0) / 60000;
+  // Measured in Basecamp 0.4.2: 6 min 50 s. The SDK retries get_config on each timeout.
+  console.log(`# no wallet: "No wallet found" after ${minutes.toFixed(1)} minutes`);
+  assert.ok(minutes < 10, `the check ends (took ${minutes.toFixed(1)} min)`);
 });
 
 /** A gate set up as qml/Main.qml sets it up, in practice mode on `path`. */
@@ -473,7 +491,7 @@ renameTests('rename.sh refuses bad names and leaves everything as it was', () =>
     const before = readFileSync(join(dir, 'metadata.json'), 'utf8');
     const bad = [['My_Club', 'My Club'], ['ab', 'Ab'], ['names', 'Names'], ['logos_pioneers_core', 'X'],
       ['a'.repeat(41), 'Long'], ['9club', 'Nine'], ['club-ui', 'Club'], ['good_name', ''], ['good_name', 'Say "hi"'],
-      ['good_name', 'x'.repeat(41)]];
+      ['good_name', 'x'.repeat(41)], ['new', 'New'], ['delete', 'Delete'], ['int', 'Int']];
     for (const [name, display] of bad) {
       const r = spawnSync('bash', ['rename.sh', name, display, '--no-test'], { cwd: dir, encoding: 'utf8' });
       assert.notEqual(r.status, 0, `${name} / ${display} is refused`);

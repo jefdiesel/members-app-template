@@ -39,6 +39,14 @@ if (!/^[a-z][a-z0-9_]{2,39}$/.test(name)) {
   refuse(`"${name}" isn't a module name. Use 3 to 40 characters: a lower-case letter first, then lower-case letters, digits or _ (for example my_club_ui).`);
 }
 if (known.includes(name)) refuse(`"${name}" is another module's name. Pick one of your own.`);
+// The builder turns the name into C++ identifiers without escaping them.
+const cpp = ('alignas alignof and and_eq asm auto bitand bitor bool break case catch char char8_t char16_t char32_t class '
+  + 'compl concept const consteval constexpr constinit const_cast continue co_await co_return co_yield decltype default '
+  + 'delete do double dynamic_cast else enum explicit export extern false float for friend goto if inline int long '
+  + 'mutable namespace new noexcept not not_eq nullptr operator or or_eq private protected public register '
+  + 'reinterpret_cast requires return short signed sizeof static static_assert static_cast struct switch template this '
+  + 'thread_local throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while xor xor_eq').split(' ');
+if (cpp.includes(name)) refuse(`"${name}" is a C++ keyword, which breaks the build. Pick another name.`);
 if (display === '' || Array.from(display).length > 40) refuse('the display name is 1 to 40 characters.');
 if (/[\u0000-\u001f\u007f-\u009f"\\`]/.test(display)) refuse('the display name can\'t have quotes, backslashes, backticks or control characters.');
 
