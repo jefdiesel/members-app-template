@@ -349,10 +349,10 @@ Item {
                     text: "In Applications, open " + root.walletLabel + " and install its newest version. Then close this app's tab and open this app again."
                 }
                 Body {
-                    // Basecamp 0.4.2 answers a call to a missing module only after a timeout,
-                    // and the SDK asks again before it gives up: a few minutes in all.
+                    // Basecamp 0.4.2 answers a call to a missing module only when the call times
+                    // out. The gate asks every wallet once, all at once: 30 s in all.
                     visible: gate.state === "checking"
-                    text: "If no wallet is installed, this takes a few minutes."
+                    text: "If no wallet is installed, this takes about 30 seconds."
                 }
                 Action {
                     objectName: "membersApp.checkWallet"

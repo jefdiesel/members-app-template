@@ -101,10 +101,10 @@ and "Looking for your wallet…", which ends in one of these:
 
 - "Logos Pioneers Wallet found. Ready." Go on to step 9 (or step 8 first).
 - "Update Logos Pioneers: this version can't prove membership for other apps yet." This is what
-  today's Logos Pioneers says (about 3 to 4 minutes after opening, when Names isn't installed). The
+  today's Logos Pioneers says (about 30 seconds after opening, when Names isn't installed). The
   wallet update that proves membership for other apps isn't released yet: do step 8, then wait for
   it.
-- "No wallet found…" (after about 7 minutes). Follow the steps the app shows, then close the app's
+- "No wallet found…" (after about 30 seconds). Follow the steps the app shows, then close the app's
   tab and open the app again.
 - Anything else: look in section 5.
 
@@ -169,7 +169,7 @@ from there.
 
 | What you see | What to do |
 |---|---|
-| Looking for your wallet… (for minutes) | Normal when a wallet isn't installed: Basecamp answers only after a timeout. Wait; it ends in about 7 minutes at most. |
+| Looking for your wallet… (for half a minute) | Normal when a wallet isn't installed: Basecamp answers only after a 30-second timeout. Wait; it ends in about 30 seconds. |
 | No wallet found | Package Manager, Manage Repositories, add `https://logos-names.wrapit.workers.dev/basecamp/logos-repo.json`. Then Applications, Logos Pioneers, Install. Claim a Pioneer in it, then close this app's tab and open it again. |
 | Update Logos Pioneers: this version can't prove membership for other apps yet | Install the newest Logos Pioneers from Applications, then close this app's tab and open it again. Until that version is out, use practice mode. |
 | Your wallet needs its proving tools | Open Logos Pioneers and press Install proving tools, then press Check again. |

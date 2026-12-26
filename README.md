@@ -103,8 +103,8 @@ the pass (and your notes) in a small file for this app only.
 **Basecamp 0.4.2 notes.** It logs two DEPRECATED lines for this app: the backend runs in ui-host
 (a later Basecamp moves it into a core module with `"backend": "module"`), and the QML calls the
 wallet directly. Both work in 0.4.2. When there's no wallet at all, "Looking for your wallet…"
-lasts a few minutes before "No wallet found", because Basecamp answers a call to a missing module
-only when it times out.
+lasts about 30 seconds before "No wallet found", because Basecamp answers a call to a missing
+module only when it times out.
 
 ## Licence
 

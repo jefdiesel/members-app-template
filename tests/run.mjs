@@ -227,7 +227,7 @@ function clock(start = 1767000000000) {
  * backend's allowlist and answered from `chain`.
  */
 function realHost(app, chain, c) {
-  const log = { reads: [], refused: [], kept: {} };
+  const log = { reads: [], refused: [], kept: {}, calls: [] };
   const backend = {
     rpc(method, paramsJson) {
       assert.equal(typeof method, 'string');
@@ -247,8 +247,10 @@ function realHost(app, chain, c) {
     isViewModuleReady: (name) => name === app,
     // Basecamp 0.4.2 answers a call to a module that isn't installed only when the call times out,
     // with this text (seen in a real run).
-    callModuleAsync: (module, method, args, cb, ms) =>
-      c.later(() => cb(JSON.stringify({ error: 'timeout', method, module })), ms || 30000),
+    callModuleAsync: (module, method, args, cb, ms) => {
+      log.calls.push({ module, method });
+      c.later(() => cb(JSON.stringify({ error: 'timeout', method, module })), ms || 30000);
+    },
   };
   return { backend, bridge, log };
 }
@@ -320,7 +322,7 @@ test('a backend that can\'t reach the network gives RPC_UNAVAILABLE, never a pas
   assert.equal(out.valid, false);
 });
 
-test('with no wallet installed, the check ends in "No wallet found" (after minutes: Basecamp answers by timeout)', () => {
+test('with no wallet installed, the check ends in "No wallet found" after one timeout (30 s), each wallet asked once', () => {
   const c = clock();
   const host = realHost(META.name, () => ({ result: null }), c);
   const g = Gate.create({ app: META.name, bridge: host.bridge, later: c.later, now: c.now });
@@ -329,10 +331,14 @@ test('with no wallet installed, the check ends in "No wallet found" (after minut
   g.check(() => { done = true; });
   c.run(() => done, 20 * 60 * 1000);
   assert.equal(g.state, 'no_wallet');
-  const minutes = (c.now() - t0) / 60000;
-  // Measured in Basecamp 0.4.2: 6 min 50 s. The SDK retries get_config on each timeout.
-  console.log(`# no wallet: "No wallet found" after ${minutes.toFixed(1)} minutes`);
-  assert.ok(minutes < 10, `the check ends (took ${minutes.toFixed(1)} min)`);
+  const seconds = (c.now() - t0) / 1000;
+  // Basecamp 0.4.2 gives a missing module's call only its timeout. With SDK 0.1.0 as first
+  // vendored this took 6 min 50 s in a real run (get_config asked again on every timeout,
+  // one wallet after the other); now every wallet is asked once, all at once.
+  console.log(`# no wallet: "No wallet found" after ${seconds} s`);
+  assert.equal(seconds, Gate.PROBE_MS / 1000, `one timeout (took ${seconds} s)`);
+  assert.equal(seconds, 30);
+  assert.deepEqual(host.log.calls.map((x) => x.method), ['get_config', 'get_config'], 'each wallet asked once');
 });
 
 /** A gate set up as qml/Main.qml sets it up, in practice mode on `path`. */
