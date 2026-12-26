@@ -1,0 +1,23 @@
+// This app's backend, for its QML view: Basecamp gives a view no network and no secure random
+// numbers, so the members gate (qml/gate/) asks for them here. Every argument and answer is text.
+//
+// rpc(method, paramsJson)  One JSON-RPC read, sent over HTTPS to the pinned LEZ testnet endpoint
+//                          only (the same address as qml/gate/network.mjs). Only the three reads a
+//                          proof check makes are sent: getAccountView, getLastBlockId, getBlock.
+//                          Answers {"result": ...} or {"error": "why"}.
+// nonce()                  32 bytes from the operating system's secure random source, as 64
+//                          lower-case hex characters.
+// keep(key, value)         Saves the text under key; empty text removes it. Answers {"ok": true}
+//                          or {"error": "why"}.
+// recall(key)              The text saved under key, or empty text.
+//
+// The class name is this app's name in PascalCase (my_club_ui -> MyClubUi). Basecamp registers
+// it for every app at once, so it must differ from other apps': rename.sh changes it with the
+// app's name.
+class MyClubUi
+{
+    SLOT(QString rpc(QString method, QString paramsJson))
+    SLOT(QString nonce())
+    SLOT(QString keep(QString key, QString value))
+    SLOT(QString recall(QString key))
+}
