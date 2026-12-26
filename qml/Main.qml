@@ -344,6 +344,16 @@ Item {
                     visible: gate.state === "no_wallet"
                     text: "3. In Applications, install " + root.walletLabel + ", open it and claim your Pioneer.\n4. Close this app's tab, then open this app again."
                 }
+                Body {
+                    visible: gate.state === "unsupported" || gate.state === "wrong_network"
+                    text: "In Applications, open " + root.walletLabel + " and install its newest version. Then close this app's tab and open this app again."
+                }
+                Body {
+                    // Basecamp 0.4.2 answers a call to a missing module only after a timeout,
+                    // and the SDK asks again before it gives up: a few minutes in all.
+                    visible: gate.state === "checking"
+                    text: "If no wallet is installed, this takes a few minutes."
+                }
                 Action {
                     objectName: "membersApp.checkWallet"
                     look: root.look
