@@ -325,7 +325,7 @@ Item {
                 visible: root.walletProblem || gate.state === "checking"
                 Body {
                     visible: gate.state === "no_wallet"
-                    text: "1. In Basecamp, open Manage Packages.\n2. Add this package list:"
+                    text: "1. In Basecamp, open Package Manager, then Manage Repositories.\n2. Paste this package list and press Add:"
                 }
                 TextEdit {
                     visible: gate.state === "no_wallet"
@@ -342,7 +342,7 @@ Item {
                 }
                 Body {
                     visible: gate.state === "no_wallet"
-                    text: "3. Install " + root.walletLabel + ", claim your Pioneer there, then press Check again."
+                    text: "3. In Applications, install " + root.walletLabel + ", open it and claim your Pioneer.\n4. Close this app's tab, then open this app again."
                 }
                 Action {
                     objectName: "membersApp.checkWallet"
