@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Tests and a Linux x86_64 Basecamp package on every push and pull request.
+# There is no macOS job: build the Mac package on a Mac with the same command.
+name: Test and build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests (settings, SDK copy, Qt safety, backend rules, the gate, rename.sh)
+        run: node tests/run.mjs
+
+  lgx-linux-x86_64:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Nix with the Logos binary cache
+        uses: cachix/install-nix-action@v30
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            extra-substituters = https://cache.nix.logos.co/public
+            extra-trusted-public-keys = public:l4HrXgL4nw246+LBh2SOJyhz64BoGegOYLheT/iIAPU=
+            accept-flake-config = true
+            trusted-users = root runner
+
+      - name: Build the package (.#lgx-portable)
+        run: |
+          nix build .#lgx-portable --accept-flake-config --out-link result
+          mkdir -p out
+          found=0
+          for f in result/*.lgx; do
+            [ -f "$f" ] || continue
+            cp -L "$f" out/
+            found=1
+          done
+          test "$found" = 1
+          ( cd out && sha256sum *.lgx | tee SHA256SUMS )
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lgx-linux-x86_64
+          path: out/
+          if-no-files-found: error
