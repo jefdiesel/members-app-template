@@ -11,9 +11,10 @@
 //                          or {"error": "why"}.
 // recall(key)              The text saved under key, or empty text.
 //
-// The class name is this app's name in PascalCase (my_club_ui -> MyClubUi). Basecamp registers
-// it for every app at once, so it must differ from other apps': rename.sh changes it with the
-// app's name.
+// The name after `class` is this app's name in PascalCase (my_club_ui -> MyClubUi). Basecamp
+// registers it for every app at once, so it must differ from other apps': rename.sh changes it
+// with the app's name. Keep the word `class` out of these comments: the build takes the first
+// word after it as the name.
 class MyClubUi
 {
     SLOT(QString rpc(QString method, QString paramsJson))

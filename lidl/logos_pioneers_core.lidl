@@ -1,6 +1,4 @@
 module logos_pioneers_core {
-  // The calls this app makes to the Logos Pioneers wallet (Names Wallet SDK 1.1). Taken from the
-  // wallet's own contract; only these four are listed, because these are all the app uses.
   method get_config() -> tstr description "Returns public network config, features, zone, and wallet_sdk {name: 'names-wallet', version: '1.1', app: 'logos_pioneers'}."
   method request_membership_proof(request_json: tstr) -> tstr description "Requests a standalone zero-knowledge membership proof (off-chain or on-chain); requires no account access."
   method membership_proof_status(request_id: tstr) -> tstr description "Reads the state of a membership proof request created by the calling app."
