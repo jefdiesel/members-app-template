@@ -1,0 +1,10 @@
+module names {
+  version "0.23.0"
+  depends []
+  // The calls this app makes to Names Wallet (Names Wallet SDK 1.1). Taken from the wallet's
+  // own contract; only these four are listed, because these are all the app uses.
+  method get_config() -> tstr description "The sequencer URL, registry program ID and wallet files in use. To the Names app, the\nplain object (as every version of the app reads it); to any other app, the network part\nonly (`sequencer`, `names_sequencer`, `registry`, `token_program`, `zone`,\n`names_network`, `module_version`, `features`, and `wallet_sdk`: `{name: \"names-wallet\",\nversion, app}`, the Names Wallet SDK this module implements) in the usual\n`{success, value, error}` envelope (since 0.17.0; before, it was a plain object for every\ncaller)."
+  method request_membership_proof(request_json: tstr) -> tstr description "Asks for a membership proof, with no account access: `{program, collection, purpose,\nnonce (64 hex, the app's), ttl (ms, default 1 h)}`. `{request, state}` at once."
+  method membership_proof_status(request_id: tstr) -> tstr description "`{request, kind, collection, status: {state: awaiting-approval | checking | proving\n{elapsed_seconds} | sending | waiting-for-block | ready {proof} | failed {code,\nplain_message} | cancelled}}`; the proof is `{gate, slot, not_before, expires_at, tx_hash}`."
+  method cancel_membership_proof(request_id: tstr) -> tstr
+}

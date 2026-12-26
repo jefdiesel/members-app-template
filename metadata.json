@@ -1,0 +1,48 @@
+{
+  "name": "my_club_ui",
+  "display_name": "My Club",
+  "version": "0.1.0",
+  "type": "ui_qml",
+  "interface": "universal",
+  "category": "social",
+  "description": "My Club: a members-only space for holders of a Logos Pioneers NFT, checked with a private proof",
+  "main": "my_club_ui_plugin",
+  "view": "qml/Main.qml",
+  "icon": "src/icons/icon.png",
+  "dependencies": [],
+  "optional_dependencies": [
+    "logos_pioneers_core",
+    "names"
+  ],
+  "provides": [],
+  "uses": [
+    {
+      "intent": "basecamp.apps.launch"
+    }
+  ],
+  "codegen": {
+    "rep": "src/backend.rep",
+    "backend_header": "backend.h"
+  },
+  "nix": {
+    "packages": {
+      "build": [],
+      "runtime": []
+    },
+    "external_libraries": [],
+    "cmake": {
+      "find_packages": [],
+      "extra_sources": [],
+      "extra_include_dirs": [],
+      "extra_link_libraries": []
+    }
+  },
+  "dependency_overrides": {
+    "logos_pioneers_core": {
+      "file": "lidl/logos_pioneers_core.lidl"
+    },
+    "names": {
+      "file": "lidl/names.lidl"
+    }
+  }
+}
