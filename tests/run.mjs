@@ -454,6 +454,19 @@ test('qml/Main.qml handles every state the gate can be in, and asks the gate for
   assert.ok(!/logos\.callModule/.test(main), 'only the gate talks to the wallet');
 });
 
+test('qml/Main.qml says until when once, and lists the pass details with Copy and no link', () => {
+  const main = read('qml/Main.qml');
+  // The result card says until when; the status line and the check's note don't repeat it.
+  assert.equal(main.split('Words.until(').length - 1, 1, 'one "Until" line');
+  assert.match(main, /text: gate\.state === "valid" \? "" : gate\.words/);
+  assert.ok(!/Still valid\. Until/.test(main));
+  for (const [key, value] of [['Gate', 'gate.pass.proof.gate'], ['Slot', 'gate.pass.proof.slot'], ['Tx', 'gate.pass.txHash']]) {
+    assert.ok(main.includes(`key: "${key}"`) && main.includes(value), `Details shows ${key}`);
+  }
+  assert.ok(main.includes('clipHelper.copy()'), 'Copy puts the full value on the clipboard');
+  assert.ok(!/openUrlExternally|Link \{/.test(main), 'no link to open');
+});
+
 // ── 5. rename.sh ────────────────────────────────────────────────────────────────────────
 
 function copyRepo() {

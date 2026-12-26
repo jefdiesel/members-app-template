@@ -1,18 +1,18 @@
 {
   "what": "The members gate SDK in qml/gate/, copied unchanged. tests/run.mjs checks every file against these SHA-256 values, so an edit there fails the tests.",
   "package": "members gate SDK (LP-0001)",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "from": "sdk/gate/ in https://github.com/jefdiesel/lp0001-nft-gate",
-  "commit": "143bf74cde40026e44c2d9353a5e513461ab7ae6",
+  "commit": "675fcf9f5cff9b0bc71c8b00a75c5455bba7e195",
   "files": {
     "MembersGate.qml": "dee17544f1aba6bb75391d356e4ec73d59d9fcc9fabb24c3a1806a4542ca18b0",
-    "VERSION": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67",
-    "gate.mjs": "9d22b261db0ae94148df3c35366e54711145741ae4b73c1c248bd2f79e7b07f4",
+    "VERSION": "1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9",
+    "gate.mjs": "f296a23d20acb0ea53c7714b4aa9daf6b89eca3b311b4fcd3de3d47166441360",
     "network.mjs": "51a0b5d49a9c76fe2d0fa682146484942777d5863a7455c7ec18854e2cfdd98c",
-    "stub.mjs": "9c31231e6dc657d96c9aca01240809047fbc023d461bb94edf147b3e2f65b59d",
+    "stub.mjs": "42835f0e7c266c4e0e765a8d2a217b3c3fd02fc53988a365dfb7d60018041767",
     "verify.mjs": "a8cf829646970d6af24b36755609a7b5627b8405a9f3396eba5aa77f08fdc28c",
     "wallet-sdk.mjs": "15031f2c8edc5027e545d32c3cba22349012843ffd3b0c9543c3863f0b275c2a",
-    "words.mjs": "e7dd9fd0036034ec66017dd41735abed793675180d91273318e3b8312afdfd90"
+    "words.mjs": "ff65924fbfa2de479565f3371f4985171480a7224f1c55a4578b9c0c49fa2b21"
   },
   "update": "To take a newer SDK: copy sdk/gate/{MembersGate.qml,VERSION,gate.mjs,network.mjs,stub.mjs,verify.mjs,wallet-sdk.mjs,words.mjs} into qml/gate/, then update version, commit and files here."
 }

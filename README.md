@@ -90,7 +90,7 @@ src/backend.cpp      HTTPS to the pinned testnet address only, three read method
 qml/Main.qml         wallet check, ask, waiting, result, members only
 qml/config.mjs       the app's settings
 qml/members/         the part you replace
-qml/gate/            the members gate SDK 0.1.0: don't edit (tests/gate-source.json says where it came from)
+qml/gate/            the members gate SDK 0.2.0: don't edit (tests/gate-source.json says where it came from)
 qml/kit/             buttons, fields and colours shared with the Logos Pioneers app
 tests/               node tests/run.mjs, the Qt-safety lint, test vectors
 ```

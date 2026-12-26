@@ -39,6 +39,8 @@ Item {
     property string noteKind: "plain"        // plain, good, problem
     property bool checkingPass: false
     property bool stopping: false
+    // Which detail was copied last ("gate", "slot", "tx"): its button says Copied for a moment.
+    property string copied: ""
 
     readonly property string walletLabel: Net.WALLETS[0].label
     readonly property string collectionName: Net.NETWORK.collectionName
@@ -122,9 +124,20 @@ Item {
         say("", "plain")
         gate.verify(gate.pass, function(r) {
             root.checkingPass = false
-            if (r.valid) root.say("Still valid. Until " + Words.until(r.validUntil) + ".", "good")
+            // The result card already says until when; the note only says the check passed.
+            if (r.valid) root.say("Checked on chain: still valid.", "good")
             else root.say(r.words, "problem")
         })
+    }
+
+    /// Put `text` on the clipboard; `which` names the detail, so its button says Copied.
+    function copyDetail(which, text) {
+        clipHelper.text = String(text || "")
+        clipHelper.selectAll()
+        clipHelper.copy()
+        clipHelper.text = ""
+        copied = which
+        copiedTimer.restart()
     }
 
     /// Drop the pass: the app asks again.
@@ -209,6 +222,43 @@ Item {
         }
     }
 
+    // One line of the pass's details: a label, the id, and Copy (no link).
+    component Detail: RowLayout {
+        id: detail
+        property Look look: Look {}
+        property string key: ""
+        property string which: ""
+        property string value: ""
+        Layout.fillWidth: true
+        spacing: 12
+        visible: value !== ""
+        Text {
+            textFormat: Text.PlainText
+            text: detail.key
+            color: look.dim
+            font.family: look.sans
+            font.pixelSize: look.px(14)
+            Layout.preferredWidth: look.px(48)
+        }
+        Text {
+            textFormat: Text.PlainText
+            objectName: "membersApp.detail." + detail.which
+            // All of it when it fits, else its start and end (Copy gives all of it).
+            text: detail.value
+            color: look.ink
+            font.family: look.mono
+            font.pixelSize: look.px(13)
+            elide: Text.ElideMiddle
+            Layout.fillWidth: true
+        }
+        Action {
+            objectName: "membersApp.copy." + detail.which
+            look: detail.look
+            label: root.copied === detail.which ? "Copied" : "Copy"
+            onPressed: root.copyDetail(detail.which, detail.value)
+        }
+    }
+
     component Card: Rectangle {
         property Look look: Look {}
         default property alias content: cardColumn.data
@@ -230,6 +280,10 @@ Item {
     // ── Screen ──────────────────────────────────────────────────────────────────────────
 
     Rectangle { anchors.fill: parent; color: look.slate }
+
+    // The clipboard, for the Copy buttons (a TextEdit can copy; nothing shows it).
+    TextEdit { id: clipHelper; visible: false; textFormat: TextEdit.PlainText }
+    Timer { id: copiedTimer; interval: 2000; onTriggered: root.copied = "" }
 
     Flickable {
         anchors.fill: parent
@@ -312,10 +366,10 @@ Item {
                 }
             }
 
-            // Where the gate stands, in one plain sentence.
+            // Where the gate stands, in one plain sentence. Once in, the result card says it.
             Status {
                 objectName: "membersApp.status"
-                text: gate.words
+                text: gate.state === "valid" ? "" : gate.words
                 kind: root.kindOf(gate.state)
             }
 
@@ -424,7 +478,36 @@ Item {
                 }
                 Body { text: root.holding ? "Until " + Words.until(gate.pass.validUntil) + "." : "" }
                 Body { text: root.holding ? "Not shown to this app: " + root.hidden(gate.pass) + "." : "" }
-                RowLayout {
+                // Where the pass is on chain, for anyone who wants to look it up themselves.
+                Text {
+                    textFormat: Text.PlainText
+                    text: "Details"
+                    color: look.dim
+                    font.family: look.sans
+                    font.pixelSize: look.px(14)
+                    font.weight: Font.DemiBold
+                }
+                Detail {
+                    look: root.look
+                    key: "Gate"
+                    which: "gate"
+                    value: root.holding && gate.pass.proof ? String(gate.pass.proof.gate || "") : ""
+                }
+                Detail {
+                    look: root.look
+                    key: "Slot"
+                    which: "slot"
+                    value: root.holding && gate.pass.proof ? String(gate.pass.proof.slot || "") : ""
+                }
+                Detail {
+                    look: root.look
+                    key: "Tx"
+                    which: "tx"
+                    value: root.holding ? String(gate.pass.txHash || "") : ""
+                }
+                // Wraps in a narrow window (390 px), so the card never grows past its edge.
+                Flow {
+                    Layout.fillWidth: true
                     spacing: 10
                     Action {
                         objectName: "membersApp.checkPass"

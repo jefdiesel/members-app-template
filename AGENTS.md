@@ -123,18 +123,18 @@ Then set `PRACTICE = false` again, build and install again. Don't commit `PRACTI
 hold a Logos Pioneers NFT**.
 
 You should see: "Waiting for you in Logos Pioneers…" in the app, and Logos Pioneers showing a
-request that names the app's module name (`alice_club_ui`), what becomes public and what stays
-private.
+request that names the app (its display name and, in brackets, its module name `alice_club_ui`),
+what becomes public and what stays private.
 
 **Step 10. Approve it in Logos Pioneers.**
 
 You should see: "Proving on this computer" in the app with the time so far, for about 8 minutes on
-a Mac (longer on Linux; not measured yet), then "Waiting for a block". Keep Basecamp open.
+a Mac (longer on Linux; not measured yet), then "Sent · waiting for a block". Keep Basecamp open.
 
 **Step 11. Back in the app.**
 
-You should see: "✓ Valid", "You hold an NFT of Logos Pioneers.", "Until hh:mm", and below it the
-members-only screen. Close the app's tab and open the app again: it should still say "Valid" without
+You should see: "✓ Valid", "You hold an NFT of Logos Pioneers.", "Until hh:mm", a Details list
+(gate, slot and transaction, each with Copy), and below it the members-only screen. Close the app's tab and open the app again: it should still say "Valid" without
 a new proof.
 
 **Step 12. Make the members-only part yours.** Edit `qml/members/MembersOnly.qml` (and
@@ -201,11 +201,12 @@ from there.
 - Logos Pioneers package list: `https://logos-names.wrapit.workers.dev/basecamp/logos-repo.json`
 - Proving time: about 8 minutes on a 16 GB Apple-silicon Mac, about 7.5 GB of memory. Linux is
   slower and not measured yet.
-- Cost: one proof uses about 4.6M test LEZ, and the wallet wants about 9.5M on hand. Logos Pioneers
-  gives a new account a one-time 25M test LEZ grant, enough to claim a Pioneer and prove once. More
-  test LEZ for developers is planned, not live yet.
-- Pass lengths: 1 h, 6 h or 24 h (`TTL` in `qml/config.mjs`). The pass is kept on this computer
-  until it ends or the person presses Forget pass.
+- Cost: one proof uses about 5.4M test LEZ (a real one used 5,288,392), and the wallet wants
+  9.5M on hand. Logos Pioneers gives a new account a one-time 25M test LEZ grant, enough to claim
+  a Pioneer and prove once. More test LEZ for developers is planned, not live yet.
+- Pass lengths: up to 1 h, 6 h or 24 h (`TTL` in `qml/config.mjs`). A pass starts at the last
+  whole 10 minutes before the person approves, so it can end about 10 minutes sooner at most. The
+  pass is kept on this computer until it ends or the person presses Forget pass.
 - One live pass per NFT: a newer proof from the same NFT replaces the older pass ("Replaced by a
   newer proof").
 - The app learns that the person holds a Logos Pioneers NFT, and nothing else: not which NFT, not
