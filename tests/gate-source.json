@@ -3,7 +3,7 @@
   "package": "members gate SDK (LP-0001)",
   "version": "0.2.0",
   "from": "sdk/gate/ in https://github.com/jefdiesel/lp0001-nft-gate",
-  "commit": "675fcf9f5cff9b0bc71c8b00a75c5455bba7e195",
+  "commit": "8e3ea1ec06678bddc24d3d03b0f9e860184fad36",
   "files": {
     "MembersGate.qml": "dee17544f1aba6bb75391d356e4ec73d59d9fcc9fabb24c3a1806a4542ca18b0",
     "VERSION": "1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9",
